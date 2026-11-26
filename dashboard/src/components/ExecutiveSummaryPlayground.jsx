@@ -584,22 +584,23 @@ export default function ExecutiveSummaryPlayground({ selectedMonthIndex, pipelin
 
     const deliveryEntity = entity.type === 'label' ? match.candidate : entity
     const labelEntity = entity.type === 'label' ? entity : match.candidate
-    const candidatePosition = positions[match.candidate.id]
-    const deliveryElement = entity.type === 'label' ? match.element : event.currentTarget
-    const pairedY = Math.max(1, ((field.clientHeight - deliveryElement.offsetHeight) / 2 / field.clientHeight) * 100)
-    setPositions(current => ({
-      ...current,
-      [deliveryEntity.id]: { x: 23, y: pairedY },
-      [labelEntity.id]: { x: 50, y: pairedY },
-    }))
+    // Both polygons need the same height and a shared seam for their cutouts to align.
+    const width = Math.min(
+      Math.max(event.currentTarget.offsetWidth, match.element.offsetWidth),
+      Math.floor((field.clientWidth - 24) / 2),
+    )
+    const height = Math.max(event.currentTarget.offsetHeight, match.element.offsetHeight)
+    const left = (field.clientWidth - 2 * width) / 2
+    const top = Math.max(0, (field.clientHeight - height) / 2)
+    setPositions(current => ({ ...current, [entity.id]: drag.origin }))
     setSelectedId(null)
-    setJoinedPair({ firstId: entity.id, secondId: match.candidate.id, strength: model.getConnectionStrength(entity, match.candidate) })
+    setJoinedPair({
+      firstId: deliveryEntity.id,
+      secondId: labelEntity.id,
+      strength: model.getConnectionStrength(entity, match.candidate),
+      width, height, left, top,
+    })
     focusTimerRef.current = window.setTimeout(() => {
-      setPositions(current => ({
-        ...current,
-        [entity.id]: drag.origin,
-        [match.candidate.id]: candidatePosition,
-      }))
       markConnectionCompleted(entity, match.candidate)
       setJoinedPair(null)
       setFocusPair([entity, match.candidate])
@@ -633,8 +634,10 @@ export default function ExecutiveSummaryPlayground({ selectedMonthIndex, pipelin
         className={`es-puzzle-piece type-${entity.type} severity-${severity.level} connections-${connectionProfile.level}${strength ? ` strength-${strength.level}` : ''}${isSelected ? ' selected' : ''}${isCompatible ? ' compatible' : ''}${isJoined ? ' joined' : ''}${isDimmed ? ' dimmed' : ''}${isDragging ? ' dragging' : ''}${isDropTarget ? ' drop-target' : ''}${mismatchId === entity.id ? ' mismatch' : ''}`}
         style={{
           '--piece-accent': severity.color,
-          left: `${positions[entity.id].x}%`,
-          top: `${positions[entity.id].y}%`,
+          '--joined-width': isJoined ? `${joinedPair.width}px` : undefined,
+          '--joined-height': isJoined ? `${joinedPair.height}px` : undefined,
+          left: isJoined ? joinedPair.left + (isLabel ? joinedPair.width : 0) : `${positions[entity.id].x}%`,
+          top: isJoined ? joinedPair.top : `${positions[entity.id].y}%`,
           zIndex: isDragging ? 100 : isDropTarget ? 20 : isJoined ? 15 : isLastDragged ? 10 : isSelected || isCompatible ? 4 : 1,
         }}
         onClick={() => handlePieceClick(entity)}

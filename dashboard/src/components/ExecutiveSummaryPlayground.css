@@ -1666,7 +1666,7 @@
   --joint-depth: 10px;
   overflow: hidden;
   border-radius: 5px;
-  transition: left 260ms cubic-bezier(0.2, 0.8, 0.2, 1), top 260ms cubic-bezier(0.2, 0.8, 0.2, 1), height 260ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms ease, box-shadow 180ms ease;
+  transition: left 260ms cubic-bezier(0.2, 0.8, 0.2, 1), top 260ms cubic-bezier(0.2, 0.8, 0.2, 1), width 260ms cubic-bezier(0.2, 0.8, 0.2, 1), height 260ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms ease, box-shadow 180ms ease;
   animation: es-puzzle-lock 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .es-sandbox-page .es-puzzle-piece.joined.strength-established { --joint-depth: 16px; }
@@ -2220,5 +2220,23 @@
 
   .es-page--playground .es-playground .es-workspace-header .es-sandbox-pipeline {
     grid-column: 1;
+  }
+}
+
+
+/* Override lane sizing only for the two pieces in the desktop lock preview. */
+@media (min-width: 761px) {
+  .es-page--playground .es-playground .es-puzzle-piece.joined:is(.type-product, .type-project, .type-label) {
+    width: var(--joined-width) !important;
+    height: var(--joined-height) !important;
+    max-width: none;
+    max-height: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .es-sandbox-page .es-puzzle-piece.joined {
+    animation: none;
+    transition: none;
   }
 }
