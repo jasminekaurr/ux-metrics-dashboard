@@ -2,51 +2,51 @@
   "monthlySummary": [
     {
       "month": "Jan 2026",
-      "taskCompletionRate": 72,
-      "avgTimeOnTaskSec": 98,
-      "errorRate": 9.4,
-      "funnelCompletionRate": 58,
-      "featureAdoptionRate": 51,
+      "taskCompletionRate": 74,
+      "avgTimeOnTaskSec": 96,
+      "errorRate": 8.9,
+      "funnelCompletionRate": 57,
+      "featureAdoptionRate": 52,
       "avgPagesPerSession": 4.1,
-      "nps": 28,
+      "nps": 29,
       "csat": 4.0,
-      "susScore": 67
+      "susScore": 68
     },
     {
       "month": "Feb 2026",
-      "taskCompletionRate": 74,
-      "avgTimeOnTaskSec": 94,
-      "errorRate": 8.7,
-      "funnelCompletionRate": 61,
-      "featureAdoptionRate": 54,
-      "avgPagesPerSession": 4.3,
+      "taskCompletionRate": 76,
+      "avgTimeOnTaskSec": 92,
+      "errorRate": 8.1,
+      "funnelCompletionRate": 59,
+      "featureAdoptionRate": 55,
+      "avgPagesPerSession": 4.2,
       "nps": 31,
       "csat": 4.1,
-      "susScore": 69
+      "susScore": 70
     },
     {
       "month": "Mar 2026",
-      "taskCompletionRate": 78,
-      "avgTimeOnTaskSec": 89,
-      "errorRate": 7.9,
-      "funnelCompletionRate": 64,
-      "featureAdoptionRate": 58,
-      "avgPagesPerSession": 4.5,
-      "nps": 35,
-      "csat": 4.3,
-      "susScore": 72
+      "taskCompletionRate": 75,
+      "avgTimeOnTaskSec": 95,
+      "errorRate": 8.6,
+      "funnelCompletionRate": 58,
+      "featureAdoptionRate": 54,
+      "avgPagesPerSession": 4.1,
+      "nps": 30,
+      "csat": 4.0,
+      "susScore": 69
     },
     {
       "month": "Apr 2026",
-      "taskCompletionRate": 81,
-      "avgTimeOnTaskSec": 84,
-      "errorRate": 6.8,
-      "funnelCompletionRate": 68,
-      "featureAdoptionRate": 62,
-      "avgPagesPerSession": 4.7,
-      "nps": 38,
-      "csat": 4.5,
-      "susScore": 76
+      "taskCompletionRate": 79,
+      "avgTimeOnTaskSec": 90,
+      "errorRate": 7.7,
+      "funnelCompletionRate": 61,
+      "featureAdoptionRate": 57,
+      "avgPagesPerSession": 4.3,
+      "nps": 33,
+      "csat": 4.1,
+      "susScore": 72
     }
   ],
   "metrics": [
@@ -129,11 +129,36 @@
       "name": "Post creation",
       "product": "Feed",
       "steps": [
-        { "name": "Open composer", "entered": 12400, "exited": 2100, "exitRate": 17 },
-        { "name": "Add media", "entered": 10300, "exited": 1850, "exitRate": 18 },
-        { "name": "Apply edits", "entered": 8450, "exited": 1260, "exitRate": 15 },
-        { "name": "Write caption", "entered": 7190, "exited": 980, "exitRate": 14 },
-        { "name": "Publish", "entered": 6210, "exited": 420, "exitRate": 7 }
+        {
+          "name": "Open composer",
+          "entered": 12400,
+          "exited": 2100,
+          "exitRate": 17
+        },
+        {
+          "name": "Add media",
+          "entered": 10300,
+          "exited": 1850,
+          "exitRate": 18
+        },
+        {
+          "name": "Apply edits",
+          "entered": 8450,
+          "exited": 1260,
+          "exitRate": 15
+        },
+        {
+          "name": "Write caption",
+          "entered": 7190,
+          "exited": 980,
+          "exitRate": 14
+        },
+        {
+          "name": "Publish",
+          "entered": 6210,
+          "exited": 420,
+          "exitRate": 7
+        }
       ]
     },
     {
@@ -141,10 +166,30 @@
       "name": "Start DM thread",
       "product": "DMs",
       "steps": [
-        { "name": "Open inbox", "entered": 9800, "exited": 1200, "exitRate": 12 },
-        { "name": "Select recipient", "entered": 8600, "exited": 1540, "exitRate": 18 },
-        { "name": "Send first message", "entered": 7060, "exited": 890, "exitRate": 13 },
-        { "name": "Receive reply", "entered": 6170, "exited": 310, "exitRate": 5 }
+        {
+          "name": "Open inbox",
+          "entered": 9800,
+          "exited": 1200,
+          "exitRate": 12
+        },
+        {
+          "name": "Select recipient",
+          "entered": 8600,
+          "exited": 1540,
+          "exitRate": 18
+        },
+        {
+          "name": "Send first message",
+          "entered": 7060,
+          "exited": 890,
+          "exitRate": 13
+        },
+        {
+          "name": "Receive reply",
+          "entered": 6170,
+          "exited": 310,
+          "exitRate": 5
+        }
       ]
     }
   ],
@@ -221,8 +266,8 @@
   ],
   "insights": [
     {
-      "title": "Composer drop-off is improving",
-      "body": "Post creation funnel completion rose 10 points over four months after the simplified media picker shipped in Feed.",
+      "title": "Add media has the highest exit rate",
+      "body": "About 18% of sessions that reach Add media exit there, the highest step exit rate in the sampled composer funnel. Review picker failures and permission prompts before changing the flow.",
       "severity": "positive"
     },
     {
@@ -231,13 +276,13 @@
       "severity": "watch"
     },
     {
-      "title": "Spark AI adoption outpacing launch targets",
-      "body": "35% adoption within 28 days among eligible creators — 8 points above the 30-day goal set at launch.",
+      "title": "Early adoption of Spark AI captions",
+      "body": "35% of eligible creators used captions within the first 28 days. Track repeat use before judging whether the feature is becoming part of their workflow.",
       "severity": "positive"
     },
     {
       "title": "Profile settings bounce rate needs attention",
-      "body": "34% bounce suggests users arrive from deep links but cannot complete account tasks without hunting for controls.",
+      "body": "The settings page has a 34% bounce rate. Segment deep-link sessions and check task completion before attributing exits to navigation.",
       "severity": "critical"
     }
   ]

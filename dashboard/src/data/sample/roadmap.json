@@ -382,6 +382,45 @@
   "features": [
     {
       "project": "Feed",
+      "name": "Clarify suggested-post labels in the home feed",
+      "tickets": "FEED-2307",
+      "currentStage": "discovery",
+      "plannedStage": "validation",
+      "deploymentStage": null,
+      "plannedShipDate": null,
+      "actualShipDate": null,
+      "daysDelay": 0,
+      "onTime": true,
+      "blockers": []
+    },
+    {
+      "project": "DMs",
+      "name": "Test a clearer reply-thread entry point",
+      "tickets": "DM-945",
+      "currentStage": "discovery",
+      "plannedStage": "validation",
+      "deploymentStage": null,
+      "plannedShipDate": null,
+      "actualShipDate": null,
+      "daysDelay": 0,
+      "onTime": true,
+      "blockers": []
+    },
+    {
+      "project": "Reels",
+      "name": "Evaluate audio sync controls in the editor",
+      "tickets": "REEL-2215",
+      "currentStage": "discovery",
+      "plannedStage": "validation",
+      "deploymentStage": null,
+      "plannedShipDate": null,
+      "actualShipDate": null,
+      "daysDelay": 0,
+      "onTime": true,
+      "blockers": []
+    },
+    {
+      "project": "Feed",
       "name": "Creator Studio redesign — bulk action toolbar",
       "tickets": "FEED-2201, FEED-2208",
       "currentStage": "execution",

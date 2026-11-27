@@ -880,17 +880,18 @@
 .es-sandbox-page .es-connect-cue {
   position: absolute;
   left: 50%;
-  top: -29px;
+  top: 50%;
   z-index: 3;
   display: flex;
   align-items: center;
   gap: 5px;
-  transform: translateX(-50%);
-  padding: 5px 8px;
+  transform: translate(-50%, -50%);
+  padding: 7px 10px;
   border-radius: 3px;
-  color: #ffffff;
-  background: var(--piece-accent);
-  font-size: 9px;
+  color: #052014;
+  background: #86efac;
+  box-shadow: 0 2px 12px #05201480;
+  font-size: 10px;
   font-weight: 750;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1444,9 +1445,6 @@
 .es-sandbox-page .es-encoding-legend i.severity.watch { background: #f59e0b; }
 .es-sandbox-page .es-encoding-legend i.severity.critical { background: #ef4444; }
 .es-sandbox-page .es-encoding-legend i.shape { width: 26px; height: 15px; background: var(--es-text-3); }
-.es-sandbox-page .es-encoding-legend i.shape.few { border-radius: 2px; }
-.es-sandbox-page .es-encoding-legend i.shape.several { clip-path: polygon(0 0, 75% 0, 100% 50%, 75% 100%, 0 100%, 18% 50%); }
-.es-sandbox-page .es-encoding-legend i.shape.many { clip-path: polygon(12% 0, 72% 0, 100% 25%, 88% 50%, 100% 75%, 72% 100%, 12% 100%, 0 72%, 12% 50%, 0 28%); }
 .es-sandbox-page .es-encoding-legend i.line { position: relative; width: 36px; height: 10px; border: 0; }
 .es-sandbox-page .es-encoding-legend i.line::before,
 .es-sandbox-page .es-encoding-legend i.line::after { content: ''; position: absolute; right: 0; left: 0; }
@@ -1549,17 +1547,28 @@
 .es-sandbox-page .es-puzzle-piece.connector-socket::after,
 .es-sandbox-page .es-puzzle-piece.connection-shape::after { display: none !important; }
 
-.es-sandbox-page .es-puzzle-piece.connections-few { clip-path: inset(0 round 4px); }
-.es-sandbox-page .es-puzzle-piece.connections-several {
-  padding-right: 18px;
-  padding-left: 18px;
-  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 10px 50%);
+/* Use the same tab and socket silhouettes on pieces and in the legend. */
+.es-sandbox-page :is(.connections-few, .shape.few) {
+  --tabs: 100% 42%, 100% 58%;
+  --socket: 0 100%, 0 0;
 }
-.es-sandbox-page .es-puzzle-piece.connections-many {
-  padding-right: 19px;
-  padding-left: 19px;
-  clip-path: polygon(9px 0, calc(100% - 16px) 0, 100% 16%, calc(100% - 8px) 38%, 100% 62%, calc(100% - 16px) 100%, 9px 100%, 0 76%, 9px 50%, 0 24%);
+.es-sandbox-page :is(.connections-several, .shape.several) {
+  --tabs: 100% 42%, 100% 58%;
+  --socket: 0 100%, 0 64%, var(--cut) 58%, var(--cut) 42%, 0 36%, 0 0;
 }
+.es-sandbox-page :is(.connections-many, .shape.many) {
+  --tabs: 100% 23%, 100% 37%, calc(100% - var(--cut)) 44%,
+    calc(100% - var(--cut)) 56%, 100% 63%, 100% 77%;
+  --socket: 0 100%, 0 64%, var(--cut) 58%, var(--cut) 42%, 0 36%, 0 0;
+}
+.es-sandbox-page .es-puzzle-piece:not(.joined),
+.es-sandbox-page .es-encoding-legend i.shape {
+  --cut: 9px;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0,
+    calc(100% - var(--cut)) 15%, var(--tabs),
+    calc(100% - var(--cut)) 85%, calc(100% - var(--cut)) 100%, var(--socket));
+}
+.es-sandbox-page .es-encoding-legend i.shape { --cut: 22%; }
 
 .es-sandbox-page .es-puzzle-piece:hover,
 .es-sandbox-page .es-puzzle-piece.selected,
@@ -1679,8 +1688,10 @@
     0 0,
     calc(100% - var(--joint-depth)) 0,
     calc(100% - var(--joint-depth)) 30%,
-    100% 38%,
-    100% 62%,
+    calc(100% - var(--joint-depth) * .55) 33%,
+    100% 42%,
+    100% 58%,
+    calc(100% - var(--joint-depth) * .55) 67%,
     calc(100% - var(--joint-depth)) 70%,
     calc(100% - var(--joint-depth)) 100%,
     0 100%
@@ -1695,14 +1706,12 @@
     100% 100%,
     0 100%,
     0 70%,
-    var(--joint-depth) 62%,
-    var(--joint-depth) 38%,
+    calc(var(--joint-depth) * .45) 67%,
+    var(--joint-depth) 58%,
+    var(--joint-depth) 42%,
+    calc(var(--joint-depth) * .45) 33%,
     0 30%
   );
-}
-
-.es-sandbox-page .es-puzzle-piece.type-label:not(.joined) {
-  clip-path: inset(0 round 4px);
 }
 
 @keyframes es-puzzle-lock {
@@ -2239,4 +2248,12 @@
     animation: none;
     transition: none;
   }
+}
+
+
+/* Highlight both pieces while the dragged piece is over a compatible target. */
+.es-sandbox-page .es-piece-field:has(.drop-target) :is(.drop-target, .dragging) {
+  background: color-mix(in srgb, #22c55e 24%, var(--es-surface-2));
+  border-color: #4ade80;
+  box-shadow: inset 0 0 0 3px #4ade80;
 }

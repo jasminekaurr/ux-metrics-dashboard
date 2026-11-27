@@ -195,7 +195,7 @@ export function buildPlaygroundContext(roadmap) {
       : feature?.actualShipDate
         ? 'Released'
         : feature?.currentStage
-          ? `${feature.currentStage[0].toUpperCase()}${feature.currentStage.slice(1)}`
+          ? feature.currentStage === 'discovery' ? 'To Do' : `${feature.currentStage[0].toUpperCase()}${feature.currentStage.slice(1)}`
           : 'Not reported'
 
     return {
@@ -214,8 +214,8 @@ export function buildPlaygroundContext(roadmap) {
     }
   }
 
-  function getPieceOverview(entity) {
-    const tickets = evidenceFor(entity).map(getTicketSummary)
+  function getPieceOverview(entity, match) {
+    const tickets = (match ? sharedEvidence(entity, match) : evidenceFor(entity)).map(getTicketSummary)
     const measured = tickets.filter(ticket => ticket.progress !== null)
     return {
       tickets: tickets.length,
@@ -241,8 +241,10 @@ export function buildPlaygroundContext(roadmap) {
     return { count, level: 'few', label: `${count} ${count === 1 ? 'connection' : 'connections'}` }
   }
 
-  function getPipeline(entity, idx, pipelineMetrics) {
-    if (!entity) return pipelineMetrics
+  function getPipeline(entity, pipelineMetrics) {
+    // The Playground counts unique tickets with the same status shown in details.
+    const todo = evidenceFor(entity).filter(item => getTicketSummary(item).status === 'To Do').length
+    if (!entity) return { ...pipelineMetrics, todo }
 
     if (entity.type !== 'label') {
       const project = roadmap.projects.find(item => item.name === entity.name)
@@ -250,7 +252,7 @@ export function buildPlaygroundContext(roadmap) {
       if (project) {
         return {
           shipped: project.shipped ?? 0,
-          todo: project.stageBreakdown?.discovery ?? 0,
+          todo,
           progress: (project.stageBreakdown?.validation ?? 0) + (project.stageBreakdown?.execution ?? 0),
           review: project.stageBreakdown?.optimization ?? 0,
           hold: project.blockedItems ?? 0,
@@ -263,7 +265,7 @@ export function buildPlaygroundContext(roadmap) {
       )
       return {
         shipped: features.filter(feature => feature.actualShipDate).length,
-        todo: features.filter(feature => feature.currentStage === 'discovery').length,
+        todo,
         progress: features.filter(feature => ['validation', 'execution'].includes(feature.currentStage)).length,
         review: features.filter(feature => feature.currentStage === 'optimization').length,
         hold: features.filter(feature => feature.blockers.length > 0).length,
@@ -276,7 +278,7 @@ export function buildPlaygroundContext(roadmap) {
     )
     return {
       shipped: features.filter(feature => feature.actualShipDate).length,
-      todo: features.filter(feature => feature.currentStage === 'discovery').length,
+      todo,
       progress: features.filter(feature => ['validation', 'execution'].includes(feature.currentStage)).length,
       review: features.filter(feature => feature.currentStage === 'optimization').length,
       hold: features.filter(feature => feature.blockers.length > 0).length,

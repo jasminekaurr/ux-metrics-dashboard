@@ -68,11 +68,11 @@ function AnimatedMetricValue({ value, tone }) {
   return <strong className={`es-animated-metric ${tone}`} aria-label={String(value)}>{displayValue}</strong>
 }
 
-function PipelineOverview({ entity, idx, months, pipelineMetrics, reuseRate }) {
+function PipelineOverview({ entity, idx, months, pipelineMetrics, reuseRate, ticketCount }) {
   const values = pipelineMetrics
   const metrics = [
     ['Shipped', values.shipped, months[idx], 'green'],
-    ['To Do', values.todo, 'Backlog items', 'blue'],
+    ['To Do', values.todo, 'Tickets in discovery', 'blue'],
     ['In Progress', values.progress, 'Refinement split', 'amber'],
     ['In Review', values.review, 'Refinement split', ''],
     ['On Hold', values.hold, values.hold ? 'Needs attention' : 'Nothing on hold', values.hold ? 'red' : 'green'],
@@ -84,11 +84,11 @@ function PipelineOverview({ entity, idx, months, pipelineMetrics, reuseRate }) {
       <div className="es-sandbox-section-head">
         <div className="es-pipeline-heading">
           {/* Source: roadmap.json — month shown in metric captions */}
-          <div className="es-eyebrow">Delivery Pipeline Overview</div>
+          <div className="es-eyebrow">{entity ? 'Delivery Pipeline' : 'Delivery Pipeline Overview'}</div>
           <h2>{entity ? `${entity.name} in motion` : "What shipped and what's in motion"}</h2>
         </div>
         <span className={`es-filter-chip${entity ? '' : ' is-placeholder'}`} style={{ '--piece-accent': entity?.color ?? 'var(--es-border-str)' }}>
-          {entity ? `Filtered by ${TYPE_META[entity.type].label}` : 'All delivery'}
+          {entity ? `${ticketCount} tickets` : 'All delivery'}
         </span>
       </div>
       <div className="es-sandbox-metrics">
@@ -173,7 +173,7 @@ function FocusDialog({ pair, idx, months, model, onClose }) {
           {tickets.length ? (
             <>
               <div className="es-ticket-summary">
-                <div><strong>{tickets.length}</strong><span>Related tickets</span><small>All matching local records</small></div>
+                <div><strong>{tickets.length}</strong><span>Related tickets</span><small>Tickets shared by both pieces</small></div>
                 <div><strong className={escalations ? 'red' : 'green'}>{escalations}</strong><span>Need escalation</span><small>Active blocker or risk signal</small></div>
                 <div><strong>{apexReported}</strong><span>{labels.designSystemName} reported</span><small>{tickets.length - apexReported} not reported</small></div>
                 <div><strong>{averageProgress === null ? '—' : `${averageProgress}%`}</strong><span>Average progress</span><small>{knownProgress.length} of {tickets.length} measured</small></div>
@@ -364,10 +364,7 @@ export default function ExecutiveSummaryPlayground({ selectedMonthIndex, pipelin
     [entityDefinitions, model],
   )
 
-  const filteredPipeline = useMemo(() => {
-    if (!selected) return pipelineMetrics
-    return model.getPipeline(selected, selectedMonthIndex, pipelineMetrics)
-  }, [selected, selectedMonthIndex, pipelineMetrics, model])
+  const filteredPipeline = useMemo(() => model.getPipeline(selected, pipelineMetrics), [selected, pipelineMetrics, model])
 
   useEffect(() => { localStorage.setItem(STORAGE_KEY, JSON.stringify(positions)) }, [positions, STORAGE_KEY])
   useEffect(() => { sessionCompletedConnections = completedConnections }, [completedConnections])
@@ -621,7 +618,10 @@ export default function ExecutiveSummaryPlayground({ selectedMonthIndex, pipelin
       : isCompatible
         ? model.getConnectionStrength(selected, entity)
         : null
-    const overview = model.getPieceOverview(entity)
+    const match = isJoined
+      ? entityDefinitions.find(candidate => candidate.id === (joinedPair.firstId === entity.id ? joinedPair.secondId : joinedPair.firstId))
+      : isCompatible ? selected : null
+    const overview = model.getPieceOverview(entity, match)
     const severity = model.getPieceSeverity(entity)
     const connectionProfile = model.getConnectionProfile(entity)
     const isLabel = entity.type === 'label'
@@ -647,15 +647,16 @@ export default function ExecutiveSummaryPlayground({ selectedMonthIndex, pipelin
         onPointerCancel={cancelDrag}
         aria-pressed={isSelected}
       >
-        {isDropTarget && <span className="es-connect-cue" role="status"><IconLink /> Release to connect</span>}
+        {isDragging && dropTargetId && <span className="es-connect-cue" role="status"><IconLink /> Release to connect</span>}
         <span className="es-piece-copy">
           {!isLabel && <span>{severity.label} · {TYPE_META[entity.type].label}</span>}
-          <strong>{entity.emoji ? `${entity.emoji} ` : ''}{entity.name}</strong>
+          <strong>{entity.name}</strong>
           <small>{entity.detail}</small>
+          {isLabel && <small>{overview.tickets} {match ? 'shared tickets' : 'tickets'}</small>}
         </span>
         {!isLabel && (
           <span className="es-piece-overview">
-            <span><strong>{overview.tickets}</strong> Tickets</span>
+            <span><strong>{overview.tickets}</strong> {match ? 'Shared' : 'Tickets'}</span>
             <span><strong>{overview.progress === null ? '—' : `${overview.progress}%`}</strong> Progress</span>
             <span className={overview.escalations ? 'has-risk' : ''}><strong>{overview.escalations}</strong> Escalate</span>
           </span>
@@ -677,6 +678,7 @@ export default function ExecutiveSummaryPlayground({ selectedMonthIndex, pipelin
               idx={selectedMonthIndex}
               months={MONTHS}
               pipelineMetrics={filteredPipeline}
+              ticketCount={selected ? model.getPieceOverview(selected).tickets : null}
               reuseRate={reuseRate}
             />
             <div className="es-workspace-tools">

@@ -2,8 +2,8 @@
   "coverageRate": [
     {
       "month": "Jan 2026",
-      "backed": 62,
-      "intuition": 38
+      "backed": 63,
+      "intuition": 37
     },
     {
       "month": "Feb 2026",
@@ -12,56 +12,56 @@
     },
     {
       "month": "Mar 2026",
-      "backed": 72,
-      "intuition": 28
+      "backed": 65,
+      "intuition": 35
     },
     {
       "month": "Apr 2026",
-      "backed": 76,
-      "intuition": 24
+      "backed": 72,
+      "intuition": 28
     }
   ],
   "implementationRate": [
     {
       "month": "Jan 2026",
-      "rate": 52
+      "rate": 54
     },
     {
       "month": "Feb 2026",
-      "rate": 61
+      "rate": 59
     },
     {
       "month": "Mar 2026",
-      "rate": 68
+      "rate": 57
     },
     {
       "month": "Apr 2026",
-      "rate": 74
+      "rate": 64
     }
   ],
   "usabilityScores": [
     {
       "month": "Jan 2026",
-      "score": 4.1,
+      "score": 4.0,
       "participants": 18,
       "sessions": 3
     },
     {
       "month": "Feb 2026",
-      "score": 4.3,
+      "score": 4.2,
       "participants": 24,
       "sessions": 4
     },
     {
       "month": "Mar 2026",
-      "score": 4.4,
-      "participants": 22,
+      "score": 4.1,
+      "participants": 21,
       "sessions": 4
     },
     {
       "month": "Apr 2026",
-      "score": 4.6,
-      "participants": 28,
+      "score": 4.3,
+      "participants": 26,
       "sessions": 5
     }
   ],
@@ -72,15 +72,15 @@
     },
     {
       "month": "Feb 2026",
-      "impacted": 64
+      "impacted": 63
     },
     {
       "month": "Mar 2026",
-      "impacted": 69
+      "impacted": 60
     },
     {
       "month": "Apr 2026",
-      "impacted": 73
+      "impacted": 67
     }
   ],
   "researchTypes": {
@@ -116,36 +116,36 @@
   "caseStudies": [
     {
       "project": "Reels",
-      "title": "Mapping 13 legacy nav items to 6 validated domains — from hypothesis to validated IA",
-      "summary": "Three rounds of tree testing brought Reels navigation from 67.1% task success (V1) to 97.8% (V3) with screened creators. The 6-domain model now reflects how creators actually reason about publishing and discovery — it is no longer a proposal.",
+      "title": "Testing a six-category Reels navigation model",
+      "summary": "In the final tree test, 19 of 24 creators found publishing controls on their first attempt, up from 14 of 24 in the original test. Finding saved drafts remained a common miss.",
       "category": "Risk Reduction",
-      "businessImpact": "Reduced navigation ambiguity for Reels workflows, lowering support load and improving first-publish success",
+      "businessImpact": "The team kept the new publishing labels and scheduled a follow-up test for draft recovery.",
       "tags": [
         "Tree Testing",
         "Information Architecture",
         "Validated"
       ],
-      "isReal": true
+      "isReal": false
     },
     {
       "project": "Feed",
-      "title": "Creator Panel demo drove 12% increase in activations in 10 days",
-      "summary": "Showing 78 creators across 55 cohorts how their feedback was incorporated into the new Feed ranking controls directly influenced feature adoption. Director of Product and Director of Engineering confirmed the uplift was attributed to the panel demo.",
+      "title": "Creator panel feedback shaped Feed ranking controls",
+      "summary": "In moderated sessions, 7 of 12 creators expected the ranking setting to apply only to their current feed. The team revised the label and added a confirmation that explains where the preference applies.",
       "category": "Revenue Influence",
-      "businessImpact": "Direct product attribution: 12% increase in Feed activations in 10 days from creator validation",
+      "businessImpact": "The revised wording went into a staged rollout with activation and undo rates tracked separately.",
       "tags": [
         "Creator Panel",
         "Business Impact",
         "Validated"
       ],
-      "isReal": true
+      "isReal": false
     },
     {
       "project": "Creator",
-      "title": "Designing trust signals for Spark AI caption suggestions",
-      "summary": "Research found creators distrusted AI-generated captions without visible reasoning. Introduced confidence labels and edit previews — approval rating improved from 34% to 71% in prototype testing.",
+      "title": "Testing edit previews for Spark AI captions",
+      "summary": "In prototype sessions, 9 of 14 creators checked the edit preview before using a caption. Four still wanted an easier way to see which words had changed.",
       "category": "Speed / Acceleration",
-      "businessImpact": "Accelerated AI feature adoption by establishing trust patterns that reduced stakeholder hesitation",
+      "businessImpact": "The team added a before-and-after comparison to the next prototype.",
       "tags": [
         "AI UX",
         "Usability Testing"
@@ -154,10 +154,10 @@
     },
     {
       "project": "Sign-up",
-      "title": "Onboarding stepper redesign based on drop-off pattern analysis",
-      "summary": "Analytics revealed step 4 of sign-up had a 40% drop-off. Redesigned as a single progressive form with clearer username guidance. Stakeholder sign-off achieved in sprint.",
+      "title": "Clarifying username errors during sign-up",
+      "summary": "The sign-up funnel flagged the username step for review. In follow-up sessions, 5 of 8 participants tried an unavailable name more than once before noticing the error.",
       "category": "Risk Reduction",
-      "businessImpact": "Prevented potential 40% user drop-off, protecting new account conversion",
+      "businessImpact": "The team moved availability feedback below the field and added a retry-rate measure to the rollout.",
       "tags": [
         "Analytics Review",
         "Rework Prevention"
@@ -168,7 +168,7 @@
   "clientValidation": [
     {
       "project": "Feed",
-      "note": "Director of Product and Director of Engineering confirmed Feed control activations are up 12% in 10 days, largely attributed to the creator panel demo showing feedback incorporated.",
+      "note": "Product and engineering reviewed the staged rollout and agreed to monitor activation and undo rates before expanding it.",
       "isReal": true
     },
     {
